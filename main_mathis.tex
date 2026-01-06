@@ -1,0 +1,109 @@
+\documentclass[11pt,a4paper]{article}
+
+% Packages
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage[T1]{fontenc}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{tabularx}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{float}
+\usepackage{pgfgantt}
+\usepackage{pgfcalendar}
+\usepackage{adjustbox}
+
+% Mise en page
+\geometry{left=2.5cm, right=2.5cm, top=3cm, bottom=3cm, headheight=24pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+
+% Couleurs
+\definecolor{primarycolor}{RGB}{0,102,51}
+\definecolor{secondarycolor}{RGB}{51,51,51}
+\definecolor{lightgray}{RGB}{240,240,240}
+
+% En-tête et pied de page
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\textcolor{primarycolor}{\textbf{4Est First - Dossier Technique}}}
+\fancyhead[R]{\thepage}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{primarycolor}\leaders\hrule height \headrulewidth\hfill}}
+
+% Titres
+\titleformat{\section}{\Large\bfseries\color{primarycolor}}{\thesection}{1em}{}[\titlerule]
+\titleformat{\subsection}{\large\bfseries\color{secondarycolor}}{\thesubsection}{1em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries\color{secondarycolor}}{\thesubsubsection}{1em}{}
+
+% Configuration des liens
+\hypersetup{
+    colorlinks=true,
+    linkcolor=primarycolor,
+    filecolor=primarycolor,
+    urlcolor=primarycolor,
+    pdftitle={Dossier Technique - 4Est First},
+    pdfauthor={Votre Entreprise},
+}
+
+% Commandes personnalisées
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+
+\begin{document}
+
+% ============================================================================
+% PAGE DE TITRE
+% ============================================================================
+
+\begin{titlepage}
+    \centering
+    \vspace*{2cm}
+
+    {\Huge\bfseries\color{primarycolor} DOSSIER TECHNIQUE\par}
+    \vspace{1cm}
+    {\LARGE Plateforme de Signalement Citoyen\par}
+    \vspace{0.5cm}
+    {\Large 4Est First\par}
+
+    \vspace{3cm}
+
+    {\large\textbf{Application Web Mobile}\par}
+    {\large Propositions d'Aménagement Environnemental\par}
+
+    \vfill
+
+    {\large Mars - Septembre 2026\par}
+    {\large Version 1.0\par}
+
+    \vspace{1cm}
+\end{titlepage}
+
+\newpage
+
+% ============================================================================
+% TABLE DES MATIÈRES
+% ============================================================================
+
+\tableofcontents
+\newpage
+
+
+% ============================================================================
+% 3. PROPOSITION TECHNIQUE
+% ============================================================================
+
+\include{partie_III_proposition_tech_mathis}
+
+
+
+\end{document}
