@@ -1,0 +1,24 @@
+# LaTeX files
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+*.bbl
+*.blg
+*.bcf
+*.run.xml
+
+# PDF (optionnel - décommenter si vous ne voulez pas versionner les PDFs)
+# *.pdf
+
+# OS files
+.DS_Store
+Thumbs.db
+.claude
+# Temporary files
+*~
+*.swp
+*.swo

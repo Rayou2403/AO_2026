@@ -1,0 +1,679 @@
+% ============================================================================
+% PARTIE 3 : PROPOSITION
+% ============================================================================
+
+\section{Proposition}
+
+\subsection{Description de la compréhension du contexte et des besoins}
+
+\textbf{4Est First}, ONG dédiée à la protection des forêts dans les pays développés, souhaite développer une application web mobile permettant aux citoyens de proposer des projets d'aménagement de leur environnement proche.
+
+\subsubsection{Enjeux identifiés}
+
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Engagement citoyen :} Créer un outil moderne, intuitif et accessible favorisant la participation active des citoyens
+    \item \textbf{Protection de la vie privée :} Mise en place d'un système d'anonymisation automatique des photographies conforme au RGPD
+    \item \textbf{Accessibilité :} Garantir une conformité RGAA/WCAG 2.2 niveau AA pour permettre l'accès à tous les publics
+    \item \textbf{Performance :} Assurer des temps de réponse inférieurs ou égaux à 1 seconde pour une expérience utilisateur optimale
+    \item \textbf{Sécurité :} Implémenter les meilleures pratiques de sécurité selon le référentiel OWASP Top 10
+    \item \textbf{Évolutivité :} Concevoir une architecture permettant l'ajout de nouvelles langues et fonctionnalités sans nécessiter de refonte majeure
+\end{itemize}
+
+\subsection{Présentation de l'architecture technique choisie}
+
+Notre proposition s'appuie sur une stack technologique éprouvée et moderne, garantissant performance, sécurité et maintenabilité.
+
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{|L{3cm}|L{4.5cm}|X|}
+\hline
+\rowcolor{lightgray}
+\textbf{Couche} & \textbf{Technologie} & \textbf{Justification} \\
+\hline
+Frontend & React 18 + TypeScript + PWA & Performance optimale, mode offline, typage fort pour la maintenabilité \\
+\hline
+UI & Tailwind CSS + Headless UI & Composants accessibles nativement, personnalisation aisée \\
+\hline
+State Management & Zustand + React Query & Gestion d'état simple, cache API intelligent \\
+\hline
+Backend & NestJS (Node.js + TS) & Architecture modulaire, génération OpenAPI native \\
+\hline
+Base de données & PostgreSQL 16 + PostGIS & Géolocalisation native, robustesse, performance \\
+\hline
+ORM & Prisma & Typage TypeScript complet, migrations sécurisées \\
+\hline
+Cache & Redis & Gestion des sessions, rate-limiting efficace \\
+\hline
+Stockage fichiers & OVH Object Storage S3 & Hébergement France, compatible S3, conforme RGPD \\
+\hline
+Authentification & Sessions httpOnly + JWT & Protection contre XSS, sécurité renforcée \\
+\hline
+Internationalisation & i18next + nestjs-i18n & Support FR/EN extensible à d'autres langues \\
+\hline
+Intelligence Artificielle & PyTorch + YOLOv8 + ONNX & Détection performante, inférence rapide \\
+\hline
+CI/CD & GitLab CI & Pipelines automatisés, tests continus \\
+\hline
+Monitoring & Prometheus + Grafana + Loki & Métriques temps réel, logs centralisés, alertes \\
+\hline
+Hébergement & OVHcloud France & Conformité RGPD native, souveraineté des données \\
+\hline
+\end{tabularx}
+\end{table}
+
+\newpage
+
+\subsection{Explication des choix opérés}
+
+\subsubsection{Frontend : React 18 + TypeScript + PWA}
+
+\textbf{React 18} offre les dernières optimisations de rendu avec le Concurrent Rendering, permettant une expérience utilisateur fluide même sur des appareils mobiles moins performants.
+
+\textbf{TypeScript} apporte un typage statique qui réduit considérablement les bugs en production et améliore la maintenabilité du code grâce à l'autocomplétion et la détection d'erreurs à la compilation.
+
+\textbf{Progressive Web App (PWA)} permet :
+\begin{itemize}[nosep]
+    \item L'utilisation en mode offline
+    \item L'installation sur l'écran d'accueil mobile
+    \item Des performances proches d'une application native
+    \item Un engagement utilisateur accru
+\end{itemize}
+
+\subsubsection{Backend : NestJS}
+
+NestJS a été choisi pour :
+\begin{itemize}[nosep]
+    \item Son architecture modulaire facilitant la scalabilité
+    \item Sa génération automatique de documentation OpenAPI
+    \item Son écosystème riche (validation, ORM, cache, etc.)
+    \item Sa compatibilité native avec TypeScript
+    \item Son support des design patterns enterprise (DI, modules, guards)
+\end{itemize}
+
+\subsubsection{Base de données : PostgreSQL 16 + PostGIS}
+
+PostgreSQL est privilégié pour :
+\begin{itemize}[nosep]
+    \item Sa robustesse et sa fiabilité éprouvées
+    \item Le support natif de la géolocalisation via PostGIS
+    \item Ses performances excellentes même avec de gros volumes
+    \item Sa conformité ACID garantissant l'intégrité des données
+    \item Son extensibilité et ses fonctionnalités avancées
+\end{itemize}
+
+\subsubsection{Hébergement : OVHcloud France}
+
+Le choix d'OVHcloud France garantit :
+\begin{itemize}[nosep]
+    \item La conformité RGPD native (données hébergées en France)
+    \item La souveraineté des données
+    \item Des performances optimales pour les utilisateurs européens
+    \item Un support technique en français
+    \item Des certifications de sécurité reconnues
+\end{itemize}
+
+\newpage
+
+\subsubsection{Module IA - Anonymisation Automatique}
+
+Le module d'anonymisation constitue un élément central pour la protection de la vie privée. Il garantit que toutes les photographies téléchargées sont automatiquement traitées pour masquer les informations personnelles identifiables.
+
+\paragraph{Pipeline de Traitement}
+
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{|C{1cm}|L{3.5cm}|X|L{3cm}|}
+\hline
+\rowcolor{lightgray}
+\textbf{Étape} & \textbf{Description} & \textbf{Objectif} & \textbf{Technologie} \\
+\hline
+1 & Upload & Validation du type MIME réel du fichier & NestJS + Multer \\
+\hline
+2 & Pré-traitement & Redimensionnement à 1920px max, suppression des métadonnées EXIF & Sharp \\
+\hline
+3 & Détection visages & Identification des visages avec seuil de confiance 0.35 & YOLOv8-face + ONNX Runtime \\
+\hline
+4 & Détection plaques & Détection des plaques d'immatriculation (formats EU/FR) & YOLOv8-plate + ONNX Runtime \\
+\hline
+5 & Anonymisation & Floutage gaussien non réversible des zones détectées & OpenCV \\
+\hline
+6 & Stockage & Sauvegarde de l'image anonymisée dans le stockage S3 & MinIO SDK \\
+\hline
+\end{tabularx}
+\end{table}
+
+\paragraph{Performances et Objectifs}
+
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Temps de traitement :} < 2 secondes par image (sur CPU standard)
+    \item \textbf{Détection visages :} > 95\% de précision
+    \item \textbf{Détection plaques :} > 90\% de précision
+    \item \textbf{Priorité :} Minimiser les faux négatifs pour garantir la protection de la vie privée
+    \item \textbf{Réversibilité :} Floutage gaussien irréversible conformément aux recommandations CNIL
+\end{itemize}
+
+\paragraph{Choix Techniques IA}
+
+\textbf{YOLOv8} a été sélectionné pour :
+\begin{itemize}[nosep]
+    \item Sa rapidité d'inférence (temps réel)
+    \item Sa précision de détection élevée
+    \item Sa capacité à détecter plusieurs objets simultanément
+    \item Son écosystème mature et documenté
+\end{itemize}
+
+\textbf{ONNX Runtime} permet :
+\begin{itemize}[nosep]
+    \item L'optimisation cross-platform
+    \item L'exécution efficace sur CPU
+    \item La possibilité future d'utiliser GPU si nécessaire
+    \item L'interopérabilité avec différents frameworks
+\end{itemize}
+
+\newpage
+
+\subsubsection{Sécurité - Protection OWASP Top 10}
+
+La sécurité est intégrée dès la conception avec une protection complète contre les vulnérabilités du référentiel OWASP Top 10.
+
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{|L{5cm}|X|}
+\hline
+\rowcolor{lightgray}
+\textbf{Vulnérabilité} & \textbf{Protection Mise en Place} \\
+\hline
+A01 - Broken Access Control & RBAC strict avec 3 niveaux (USER/ADMIN/SUPERADMIN), contrôles à chaque endpoint \\
+\hline
+A02 - Cryptographic Failures & HTTPS/TLS 1.3 obligatoire, hachage Argon2id pour les mots de passe, chiffrement des données sensibles au repos \\
+\hline
+A03 - Injection & Utilisation systématique de l'ORM Prisma, validation stricte avec Zod, paramétrage de toutes les requêtes \\
+\hline
+A04 - Insecure Design & Architecture sécurisée dès la conception, threat modeling, principe du moindre privilège \\
+\hline
+A05 - Security Misconfiguration & Headers de sécurité (HSTS, CSP, X-Frame-Options), configuration sécurisée par défaut, audits réguliers \\
+\hline
+A06 - Vulnerable Components & Scan automatique des dépendances (GitLab Dependency Scanning), mises à jour régulières \\
+\hline
+A07 - Authentication Failures & Sessions httpOnly sécurisées, rate-limiting anti-bruteforce, 2FA pour les administrateurs, politique de mots de passe forte \\
+\hline
+A08 - Software and Data Integrity & Signatures des artefacts CI/CD, vérification de l'intégrité des téléchargements, Content Security Policy \\
+\hline
+A09 - Logging and Monitoring & Logs centralisés avec Loki, monitoring temps réel Prometheus, alertes automatiques sur événements suspects \\
+\hline
+A10 - Server-Side Request Forgery & Validation stricte des URLs, whitelist de domaines autorisés, pas de redirection utilisateur non contrôlée \\
+\hline
+\end{tabularx}
+\end{table}
+
+\subsubsection{Accessibilité - Conformité RGAA / WCAG 2.2 AA}
+
+L'accessibilité est une priorité pour garantir que tous les citoyens puissent utiliser la plateforme, quelles que soient leurs capacités.
+
+\paragraph{Mesures d'Accessibilité}
+
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Navigation clavier complète :} Tous les éléments interactifs accessibles au clavier
+    \item \textbf{Focus visible :} Indicateurs de focus clairement visibles sur tous les éléments
+    \item \textbf{Lecteurs d'écran :} Tests systématiques avec NVDA (Windows) et VoiceOver (iOS/macOS)
+    \item \textbf{Contraste des couleurs :} Ratio minimum de 4.5:1 pour tous les textes
+    \item \textbf{Alternatives textuelles :} Images et contenus multimédias accompagnés de descriptions
+    \item \textbf{Structure sémantique :} HTML5 sémantique avec landmarks ARIA appropriés
+    \item \textbf{Formulaires accessibles :} Labels explicites, messages d'erreur clairs, instructions vocalisables
+    \item \textbf{Responsive design :} Fonctionnement optimal du mobile à l'écran large
+    \item \textbf{Zoom :} Support du zoom jusqu'à 200\% sans perte de fonctionnalité
+\end{itemize}
+
+\paragraph{Tests et Validation}
+
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Tests automatisés :} Intégration de axe-core, Lighthouse et Pa11y dans le pipeline CI/CD
+    \item \textbf{Audit manuel :} Vérification complète du parcours utilisateur avant la VSR
+    \item \textbf{Tests utilisateurs :} Sessions de test avec des personnes en situation de handicap
+    \item \textbf{Documentation :} Déclaration de conformité RGAA publiée sur la plateforme
+\end{itemize}
+
+\newpage
+
+\subsection{Méthodologie pour conduire le projet}
+
+\subsubsection{Approche Agile - Scrum}
+
+Le projet sera conduit selon la méthodologie Agile avec le framework Scrum, garantissant :
+\begin{itemize}[nosep]
+    \item Une livraison incrémentale de valeur
+    \item Une adaptation continue aux besoins
+    \item Une transparence totale sur l'avancement
+    \item Une collaboration étroite avec 4Est First
+    \item Une qualité intégrée dès le développement
+\end{itemize}
+
+\subsubsection{Sprints de 2 Semaines}
+
+\textbf{Organisation :}
+\begin{itemize}[nosep]
+    \item \textbf{Sprint Planning :} Sélection et estimation des user stories (lundi matin, 2h)
+    \item \textbf{Daily Stand-ups :} Synchronisation équipe (lun/mer/ven, 15 min)
+    \item \textbf{Sprint Review :} Démonstration des fonctionnalités développées (vendredi, 1h30)
+    \item \textbf{Sprint Retrospective :} Amélioration continue des pratiques (vendredi, 1h)
+\end{itemize}
+
+\subsubsection{Pratiques de Développement}
+
+\paragraph{Qualité du Code}
+
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Code Review :} Revue systématique par les pairs sur toutes les merge requests
+    \item \textbf{Tests automatisés :} Couverture de code > 80\% (Jest, Playwright)
+    \item \textbf{Linting :} ESLint + Prettier pour la cohérence du code
+    \item \textbf{Documentation :} Documentation technique auto-générée avec MkDocs
+    \item \textbf{Conventional Commits :} Messages de commit standardisés
+\end{itemize}
+
+\paragraph{CI/CD - Intégration et Déploiement Continus}
+
+\textbf{Pipeline GitLab CI :}
+\begin{enumerate}[nosep]
+    \item \textbf{Build :} Compilation TypeScript, bundling
+    \item \textbf{Lint :} Vérification qualité code
+    \item \textbf{Test :} Exécution des tests unitaires et d'intégration
+    \item \textbf{Security Scan :} Analyse des vulnérabilités (SAST, Dependency Scanning)
+    \item \textbf{Build Docker :} Construction des images conteneurs
+    \item \textbf{Deploy :} Déploiement automatique sur environnement de staging
+\end{enumerate}
+
+\textbf{Environnements :}
+\begin{itemize}[nosep]
+    \item \textbf{Développement :} Local (Docker Compose)
+    \item \textbf{Staging :} Environnement de pré-production (déploiement automatique)
+    \item \textbf{Production :} Environnement production (déploiement validé)
+\end{itemize}
+
+\subsubsection{Gestion des Risques}
+
+Un registre des risques sera maintenu et mis à jour lors des comités de pilotage, incluant :
+\begin{itemize}[nosep]
+    \item Identification proactive des risques techniques et projet
+    \item Évaluation de la probabilité et de l'impact
+    \item Plans de mitigation et actions préventives
+    \item Suivi des risques matérialisés et des actions correctives
+\end{itemize}
+
+\newpage
+
+\subsection{Phases du projet}
+
+\subsubsection{Phase 0 - Cadrage (3 semaines - S1 à S3)}
+
+\textbf{Période :} 2 mars - 22 mars 2026
+
+\textbf{Objectifs :}
+\begin{itemize}[nosep]
+    \item Cadrer précisément le périmètre fonctionnel
+    \item Concevoir l'architecture détaillée
+    \item Définir les standards techniques et qualité
+    \item Préparer l'environnement de développement
+\end{itemize}
+
+\textbf{Livrables :}
+\begin{itemize}[nosep]
+    \item Dossier d'Architecture Technique (DAT)
+    \item Maquettes UX/UI validées (Figma)
+    \item Data Privacy Impact Assessment (DPIA)
+    \item Backlog initial priorisé
+    \item Environnements dev et staging configurés
+    \item Plan de tests et stratégie QA
+\end{itemize}
+
+\subsubsection{Phase 1 - MVP (10 semaines - S4 à S13)}
+
+\textbf{Période :} 23 mars - 1 juin 2026
+
+\textbf{Objectifs :}
+\begin{itemize}[nosep]
+    \item Développer les fonctionnalités cœur de l'application
+    \item Mettre en place l'infrastructure de base
+    \item Garantir une application fonctionnelle et testable
+\end{itemize}
+
+\textbf{Fonctionnalités MVP :}
+\begin{itemize}[nosep]
+    \item Authentification et gestion des comptes utilisateurs
+    \item Création et soumission de propositions (texte + photos)
+    \item Upload et stockage sécurisé des images
+    \item Carte interactive avec localisation des propositions
+    \item Consultation des propositions par zone géographique
+    \item Interface d'administration basique (modération)
+    \item API REST complète et documentée (OpenAPI)
+    \item Notifications par email
+\end{itemize}
+
+\textbf{Livrable clé :}
+\begin{itemize}[nosep]
+    \item Environnement de staging opérationnel
+    \item Application MVP fonctionnelle et testable
+    \item Documentation API
+    \item Tests automatisés en place
+\end{itemize}
+
+\subsubsection{Phase 2 - Module IA (4 semaines - S14 à S17)}
+
+\textbf{Période :} 2 juin - 29 juin 2026
+
+\textbf{Objectifs :}
+\begin{itemize}[nosep]
+    \item Intégrer le module d'anonymisation automatique
+    \item Optimiser les performances du pipeline IA
+    \item Valider la précision de détection
+\end{itemize}
+
+\textbf{Développements :}
+\begin{itemize}[nosep]
+    \item Intégration YOLOv8 (visages et plaques)
+    \item Pipeline de traitement d'images complet
+    \item Optimisation des performances (< 2s par image)
+    \item Tests de régression sur jeux de données variés
+    \item Interface de suivi et logs IA pour monitoring
+    \item Mesures de performance et précision
+\end{itemize}
+
+\textbf{Livrable clé :}
+\begin{itemize}[nosep]
+    \item Module IA intégré et opérationnel
+    \item Anonymisation < 2 secondes par image
+    \item Rapport de performance et précision
+    \item Documentation technique IA
+\end{itemize}
+
+\subsubsection{Phase 3 - VABF (6 semaines - S18 à S23)}
+
+\textbf{Période :} 30 juin - 10 août 2026
+
+\textbf{Objectifs :}
+\begin{itemize}[nosep]
+    \item Finaliser toutes les fonctionnalités
+    \item Corriger tous les bugs identifiés
+    \item Valider la conformité RGAA, RGPD et sécurité
+    \item Préparer la mise en production
+\end{itemize}
+
+\textbf{Activités :}
+\begin{itemize}[nosep]
+    \item Développement des fonctionnalités secondaires
+    \item Campagne de tests complète (fonctionnels, performance, sécurité)
+    \item Audit d'accessibilité RGAA avec expert externe
+    \item Audit de sécurité (pentest léger)
+    \item Tests de charge et optimisations
+    \item Corrections de bugs et ajustements
+    \item Préparation de la documentation utilisateur
+    \item Formation des administrateurs 4Est First
+\end{itemize}
+
+\textbf{Livrable clé :}
+\begin{itemize}[nosep]
+    \item Procès-Verbal de VABF signé
+    \item Application complète et conforme
+    \item Rapport d'audit accessibilité
+    \item Rapport de tests de sécurité
+    \item Guide administrateur
+    \item Guide utilisateur
+\end{itemize}
+
+\subsubsection{Phase 4 - VSR (4 semaines - S24 à S27)}
+
+\textbf{Période :} 11 août - 7 septembre 2026
+
+\textbf{Objectifs :}
+\begin{itemize}[nosep]
+    \item Mettre en production
+    \item Prouver la stabilité sur 30 jours
+    \item Accompagner le démarrage
+\end{itemize}
+
+\textbf{Activités :}
+\begin{itemize}[nosep]
+    \item Déploiement en production
+    \item Configuration du monitoring et des alertes
+    \item Support réactif (< 4h ouvrées)
+    \item Surveillance proactive des métriques
+    \item Corrections d'anomalies éventuelles
+    \item Optimisations fines si nécessaire
+    \item Recueil des premiers retours utilisateurs
+\end{itemize}
+
+\textbf{Critères de validation VSR :}
+\begin{itemize}[nosep]
+    \item Disponibilité $\geq$ 99,5\% sur 30 jours
+    \item Temps de réponse moyen $\leq$ 1 seconde
+    \item Aucun bug bloquant ou critique non résolu
+    \item Module IA fonctionnel avec taux de détection conforme
+    \item Conformité RGAA validée
+    \item Monitoring opérationnel
+\end{itemize}
+
+\textbf{Livrable clé :}
+\begin{itemize}[nosep]
+    \item Procès-Verbal de VSR signé
+    \item Application en production stable
+    \item Rapport de stabilité (30 jours)
+    \item Métriques de performance et disponibilité
+\end{itemize}
+
+\subsubsection{Phase 5 - Clôture (1 semaine - S28)}
+
+\textbf{Période :} 8 septembre - 14 septembre 2026
+
+\textbf{Objectifs :}
+\begin{itemize}[nosep]
+    \item Finaliser la documentation
+    \item Transférer les compétences
+    \item Clôturer administrativement le projet
+\end{itemize}
+
+\textbf{Activités :}
+\begin{itemize}[nosep]
+    \item Réunion de bilan de projet
+    \item Transfert de compétences complet
+    \item Livraison de la documentation finale
+    \item Archivage du code source et des livrables
+    \item Signature du PV de recette définitive
+    \item Transition vers la maintenance
+\end{itemize}
+
+\textbf{Livrables :}
+\begin{itemize}[nosep]
+    \item Procès-Verbal de recette définitive
+    \item Documentation complète (technique, utilisateur, admin)
+    \item Code source commenté et dépôt GitLab
+    \item Exports base de données et configurations
+    \item Plan de maintenance et évolutions
+    \item Rapport de clôture de projet
+\end{itemize}
+
+\newpage
+
+\subsection{Planning détaillé}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{|L{3.5cm}|C{1.2cm}|L{2.8cm}|X|L{3cm}|}
+\hline
+\rowcolor{lightgray}
+\textbf{Phase} & \textbf{Durée} & \textbf{Période} & \textbf{Objectif} & \textbf{Livrable clé} \\
+\hline
+Phase 0 - Cadrage & 3 sem & S1-S3 (mars) & Cadrer et concevoir & DAT, maquettes, DPIA \\
+\hline
+Phase 1 - MVP & 10 sem & S4-S13 (avr-juin) & App fonctionnelle & Staging opérationnel \\
+\hline
+Phase 2 - IA & 4 sem & S14-S17 (juin-juil) & Module IA optimisé & Anonymisation < 2s \\
+\hline
+Phase 3 - VABF & 6 sem & S18-S23 (juil-août) & Qualité validée & PV VABF signé \\
+\hline
+Phase 4 - VSR & 4 sem & S24-S27 (sept) & Stabilité prouvée & 30j sans incident \\
+\hline
+Phase 5 - Clôture & 1 sem & S28 (fin sept) & Transfert complet & PV définitif \\
+\hline
+\rowcolor{lightgray}
+\textbf{TOTAL} & \textbf{28 sem} & \textbf{7 mois} & \textbf{2 mars - 14 sept 2026} & \\
+\hline
+\end{tabularx}
+\end{table}
+
+\subsubsection{Jalons Majeurs}
+
+\begin{itemize}[leftmargin=*]
+    \item \textbf{22 mars 2026 :} Validation du DAT et des maquettes
+    \item \textbf{1 juin 2026 :} Livraison du MVP sur staging
+    \item \textbf{29 juin 2026 :} Module IA opérationnel
+    \item \textbf{10 août 2026 :} VABF signée
+    \item \textbf{11 août 2026 :} Mise en production
+    \item \textbf{7 septembre 2026 :} VSR validée
+    \item \textbf{14 septembre 2026 :} Clôture projet
+\end{itemize}
+
+\newpage
+
+\subsection{Modalités d'animation et de suivi}
+
+\subsubsection{Instances de Gouvernance}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{|L{3cm}|L{2cm}|X|L{3.5cm}|C{1.2cm}|}
+\hline
+\rowcolor{lightgray}
+\textbf{Instance} & \textbf{Fréquence} & \textbf{Participants} & \textbf{Objectif} & \textbf{Durée} \\
+\hline
+Daily Stand-up & Lun/Mer/Ven & Équipe dev & Synchronisation, identification des blocages & 15 min \\
+\hline
+Sprint Planning & Début sprint & Équipe + PO 4Est & Planification des 2 semaines & 2h \\
+\hline
+Sprint Review & Fin sprint & Équipe + 4Est First & Démonstration, validation fonctionnelle & 1h30 \\
+\hline
+Sprint Retro & Fin sprint & Équipe & Amélioration continue des pratiques & 1h \\
+\hline
+Comité Pilotage & Bimensuel & CP + Direction 4Est & Avancement, décisions stratégiques & 1h \\
+\hline
+Point Technique & Hebdo & Lead + DevOps & Architecture, sécurité, performance & 1h \\
+\hline
+Atelier Utilisateur & Mensuel & UX + Utilisateurs & Tests utilisateurs, recueil feedback & 2h \\
+\hline
+Revue Accessibilité & Fin phase & QA + Expert RGAA & Conformité RGAA & 2h \\
+\hline
+\end{tabularx}
+\end{table}
+
+\subsubsection{Outils de Pilotage}
+
+\begin{itemize}[leftmargin=*]
+    \item \textbf{OpenProject :} Gestion du backlog, planification des sprints, burndown charts, reporting
+    \item \textbf{GitLab :} Gestion du code source, merge requests, CI/CD, suivi des issues
+    \item \textbf{Microsoft Teams :} Communication quotidienne, visioconférences, partage de fichiers
+    \item \textbf{MkDocs :} Documentation technique auto-générée depuis le code
+    \item \textbf{Figma :} Maquettes UX/UI, commentaires collaboratifs, validation design
+\end{itemize}
+
+\subsubsection{Reporting}
+
+\paragraph{Rapport Hebdomadaire}
+
+Envoyé chaque vendredi à 4Est First, incluant :
+\begin{itemize}[nosep]
+    \item Burndown chart du sprint en cours
+    \item Vélocité de l'équipe et tendances
+    \item Avancement par rapport au planning global
+    \item Identification des risques et points bloquants
+    \item Actions en cours et prévues pour la semaine suivante
+    \item Décisions nécessaires de la part de 4Est First
+\end{itemize}
+
+\paragraph{Rapport Mensuel}
+
+Présenté en Comité de Pilotage, incluant :
+\begin{itemize}[nosep]
+    \item Avancement global du projet (pourcentage réalisé)
+    \item KPIs du mois (fonctionnalités livrées, bugs résolus, tests, etc.)
+    \item Analyse des écarts par rapport au planning
+    \item Prévisions pour le mois suivant
+    \item Bilan budgétaire et consommation des ressources
+    \item Registre des risques mis à jour
+    \item Recommandations et arbitrages nécessaires
+\end{itemize}
+
+\paragraph{Dashboard Temps Réel}
+
+Un dashboard accessible 24/7 via OpenProject et GitLab fournissant :
+\begin{itemize}[nosep]
+    \item Vue d'ensemble du backlog et de l'avancement
+    \item Statut du sprint en cours (burndown, user stories)
+    \item Résultats des derniers builds CI/CD
+    \item Métriques de qualité du code (couverture tests, dette technique)
+    \item État des environnements (dev, staging, production)
+    \item Statistiques GitLab (commits, merge requests, issues)
+\end{itemize}
+
+\subsubsection{Communication}
+
+\paragraph{Canaux de Communication}
+
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Microsoft Teams :} Communication quotidienne, questions rapides, partages
+    \item \textbf{Email :} Rapports formels, demandes officielles, procès-verbaux
+    \item \textbf{Visioconférence :} Toutes les réunions formelles (Teams)
+    \item \textbf{Téléphone :} Urgences uniquement (disponibilité 9h-18h)
+\end{itemize}
+
+\paragraph{Engagements de Réactivité}
+
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Questions techniques :} Réponse sous 24h ouvrées
+    \item \textbf{Demandes de changement :} Étude de faisabilité sous 48h ouvrées
+    \item \textbf{Bugs critiques :} Prise en charge immédiate, correction sous 4h
+    \item \textbf{Bugs bloquants :} Correction sous 24h
+    \item \textbf{Bugs mineurs :} Correction dans le sprint suivant
+\end{itemize}
+
+\subsubsection{Gestion des Changements}
+
+Toute demande de modification du périmètre fonctionnel ou technique fera l'objet d'une procédure formelle :
+
+\begin{enumerate}
+    \item \textbf{Expression de la demande} par 4Est First (formulaire dédié)
+    \item \textbf{Analyse d'impact} par le Chef de Projet (charge, délais, budget, risques)
+    \item \textbf{Chiffrage} précis de la demande
+    \item \textbf{Présentation en Comité de Pilotage} pour arbitrage
+    \item \textbf{Validation formelle} par 4Est First si acceptée
+    \item \textbf{Intégration au backlog} et ajustement du planning
+    \item \textbf{Traçabilité} dans OpenProject avec historique complet
+\end{enumerate}
+
+Les changements mineurs (corrections, clarifications) pourront être traités directement en Sprint Planning après accord du Product Owner.
+
+\subsubsection{Gestion de la Qualité}
+
+\paragraph{Definition of Done}
+
+Une user story est considérée comme terminée (Done) uniquement si :
+\begin{itemize}[nosep]
+    \item Le code est développé et respecte les standards (linting validé)
+    \item Les tests unitaires et d'intégration sont écrits et passent (couverture adéquate)
+    \item La code review est effectuée et approuvée par un pair
+    \item La fonctionnalité est déployée sur l'environnement de staging
+    \item Les tests fonctionnels manuels sont effectués et validés
+    \item La documentation technique est mise à jour
+    \item Le Product Owner a validé la fonctionnalité (démo Sprint Review)
+    \item Aucun bug bloquant ou critique n'est identifié
+\end{itemize}
+
+\paragraph{Standards de Qualité}
+
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Couverture de tests :} $\geq$ 80\% pour le backend, $\geq$ 70\% pour le frontend
+    \item \textbf{Performance :} Temps de réponse API $\leq$ 500ms (P95), page web $\leq$ 1s
+    \item \textbf{Accessibilité :} Score Lighthouse $\geq$ 90, conformité RGAA AA
+    \item \textbf{Sécurité :} Aucune vulnérabilité critique ou haute non corrigée
+    \item \textbf{Maintenabilité :} Note SonarQube $\geq$ A, dette technique maîtrisée
+\end{itemize}
+
